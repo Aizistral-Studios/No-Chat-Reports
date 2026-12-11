@@ -30,8 +30,7 @@
 	"client.MixinMinecraft",
 	"client.MixinClientPacketListener",
 	"client.MixinClientPacketListenerTick",
-	"client.MixinRowHelper",
-	"client.AccessorClientPacketListener"
+	"client.MixinRowHelper"
   ],
   "server": [
 	"server.MixinDedicatedServer"

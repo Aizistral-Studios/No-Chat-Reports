@@ -131,7 +131,7 @@ public abstract class MixinChatScreen extends Screen {
 					case UNKNOWN -> GUIShenanigans.getSprites("safety_state/unknown");
 					case UNDEFINED -> GUIShenanigans.getSprites("safety_state/undefined");
 				};
-				return sprites.get(btn.isActive(), btn.isHoveredOrFocused());
+				return sprites.get(btn.isActive(), btn.isHighlighted());
 			})
 			.withTooltip(mode -> this.createSafetyStatusTooltip(mode, ServerSafetyState.getCurrent(),
 					ServerSafetyState.allowChatSigning()))
