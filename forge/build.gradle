@@ -68,6 +68,7 @@ repositories {
 	println("Specifying repositories...")
 	maven {  url file("deps")                             } // local
 	minecraft.mavenizer(it)                                 // minecraft
+    maven { url = "https://api.modrinth.com/maven" }        // Cloth Config Forge
 	maven fg.forgeMaven
     maven fg.minecraftLibsMaven
     mavenCentral()
@@ -79,9 +80,11 @@ dependencies {
 	// Minecraft & Forge
 	implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
 	implementation "generic:fabric-annotations:v1.0.0"
-	implementation "generic:cloth-config:${cloth_config_version}"
-	
-    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.1'
+    // Not yet available
+	//implementation "generic:cloth-config:26.3.159"
+	implementation "maven.modrinth:cloth-config-forge:26.3.159"
+
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
 }
 
 
