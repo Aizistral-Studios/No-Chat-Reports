@@ -13,6 +13,7 @@
   ],
   "client": [
 	"client.accessor.ClientPacketListenerAccessor",
+	"client.accessor.MutableComponentAccessor",
 	"client.MixinOptions",
 	"client.MixinChatListener",
     "client.MixinChatOptionsScreen",
