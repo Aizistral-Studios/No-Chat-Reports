@@ -41,7 +41,6 @@ import net.minecraft.resources.Identifier;
 
 @Mixin(ChatScreen.class)
 public abstract class MixinChatScreen extends Screen {
-	private static final Identifier CHAT_STATUS_ICONS = Identifier.fromNamespaceAndPath("nochatreports", "textures/gui/chat_status_icons_extended.png");
 	@Shadow
 	protected EditBox input;
 	@Unique
