@@ -1,2 +1,1 @@
 classTweaker v1 official
-accessible field net/minecraft/client/gui/screens/options/OptionsScreen TELEMETRY Lnet/minecraft/network/chat/Component;

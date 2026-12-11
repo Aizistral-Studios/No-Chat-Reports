@@ -6,12 +6,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.aizistral.nochatreports.common.config.NCRConfig;
+import com.aizistral.nochatreports.common.mixins.client.accessor.OptionsScreenAccessor;
 
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LayoutElement;
-import net.minecraft.client.gui.screens.options.OptionsScreen;
 
 @Mixin(GridLayout.RowHelper.class)
 public abstract class MixinRowHelper {
@@ -21,7 +21,7 @@ public abstract class MixinRowHelper {
 	private void onAddChild(LayoutElement element, CallbackInfoReturnable<AbstractWidget> info) {
 		if (NCRConfig.getClient().disableTelemetry() && NCRConfig.getClient().removeTelemetryButton())
 			if (element instanceof Button button)
-				if (OptionsScreen.TELEMETRY.equals(button.getMessage())) {
+				if (OptionsScreenAccessor.getTelemetry().equals(button.getMessage())) {
 					info.setReturnValue(button);
 				}
 	}
