@@ -12,6 +12,7 @@
 	"server.MixinServerboundChatCommandSignedPacket"
   ],
   "client": [
+	"client.accessor.ClientPacketListenerAccessor",
 	"client.MixinOptions",
 	"client.MixinChatListener",
     "client.MixinChatOptionsScreen",
