@@ -24,6 +24,7 @@ import com.aizistral.nochatreports.common.core.ServerSafetyLevel;
 import com.aizistral.nochatreports.common.core.ServerSafetyState;
 import com.aizistral.nochatreports.common.core.SigningMode;
 import com.aizistral.nochatreports.common.gui.UnsafeServerScreen;
+import com.aizistral.nochatreports.common.mixins.client.accessor.MutableComponentAccessor;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
@@ -50,7 +51,8 @@ public class MixinChatListener {
 	private void onHandleSystemMessage(Component message, boolean overlay, CallbackInfo info) {
 		if (message instanceof MutableComponent mutable && message.getContents() instanceof TranslatableContents translatable) {
 			if (translatable.getKey().equals("chat.disabled.missingProfileKey")) {
-				mutable.contents = new TranslatableContents("chat.nochatreports.disabled.signing_requested", null, TranslatableContents.NO_ARGS);
+				var mutableAccessor = (MutableComponentAccessor) (Object) mutable;
+				mutableAccessor.nochatreports$setContents(new TranslatableContents("chat.nochatreports.disabled.signing_requested", null, TranslatableContents.NO_ARGS));
 
 				if (!ServerSafetyState.isOnRealms()) {
 					ServerSafetyState.updateCurrent(ServerSafetyLevel.INSECURE);

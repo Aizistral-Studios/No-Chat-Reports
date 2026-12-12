@@ -41,7 +41,8 @@ public class MixinPlayerEntry {
 	private void onConstructed(Minecraft minecraft, SocialInteractionsScreen screen, UUID uuid, String name, Supplier<PlayerSkin> skinGetter, boolean reportable, CallbackInfo info) {
 		if (NCRConfig.getClient().alwaysHideReportButton()) {
 			this.reportButton = new InvisibleButton();
-			this.reportButton.active = this.reportButton.visible = false;
+			this.reportButton.active = false;
+			this.reportButton.setVisible(false);
 		} else if (ServerSafetyState.getCurrent().isSecure() && this.reportButton != null) {
 			this.reportButton = new ImageButton(0, 0, 20, 20, REPORT_BUTTON_SPRITES,
 					button -> {}, Component.translatable("gui.socialInteractions.report"));
