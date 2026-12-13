@@ -47,7 +47,7 @@ public abstract class MixinJoinMultiplayerScreen extends Screen {
 						var sprites = GUIShenanigans.getSprites(
 								value ? "ncr_active_button" : "ncr_inactive_button"
 						);
-						return sprites.get(btn.isActive(), btn.isHoveredOrFocused());
+						return sprites.get(btn.isActive(), btn.isHighlighted());
 					})
 					.withTooltip(value -> {
 						MutableComponent tooltip = Component.translatable(
@@ -69,7 +69,7 @@ public abstract class MixinJoinMultiplayerScreen extends Screen {
 					);
 
 			button.active = true;
-			button.visible = true;
+			button.setVisible(true);
 			this.ncrButton = this.layout.addToFooter(button);
 		}
 	}

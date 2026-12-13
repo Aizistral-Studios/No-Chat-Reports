@@ -3,6 +3,8 @@ package com.aizistral.nochatreports.common.core;
 import com.aizistral.nochatreports.common.NCRCore;
 import com.aizistral.nochatreports.common.config.NCRConfig;
 import com.aizistral.nochatreports.common.gui.UnsafeServerScreen;
+import com.aizistral.nochatreports.common.mixins.client.accessor.ClientPacketListenerAccessor;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -54,10 +56,11 @@ public final class ServerSafetyState {
 
 			if (mc.player != null) {
 				var connection = mc.player.connection;
+				var connectionAccessor = (ClientPacketListenerAccessor) connection;
 
-				if (allow && connection.chatSession == null)
+				if (allow && connectionAccessor.nochatreports$getChatSession() == null)
 					return mc.getProfileKeyPairManager().prepareKeyPair()
-							.thenAcceptAsync(optional -> optional.ifPresent(connection::setKeyPair), mc);
+							.thenAcceptAsync(optional -> optional.ifPresent(connectionAccessor::nochatreports$setKeyPair), mc);
 			}
 		}
 
@@ -65,6 +68,7 @@ public final class ServerSafetyState {
 	}
 
 	public static void tickSigningActions(ClientPacketListener connection) {
+		var connectionAccessor = (ClientPacketListenerAccessor) connection;
 		if (SIGNING_ACTIONS.isEmpty())
 			return;
 
@@ -74,7 +78,7 @@ public final class ServerSafetyState {
 			return;
 		}
 
-		if (connection.chatSession == null)
+		if (connectionAccessor.nochatreports$getChatSession() == null)
 			return;
 
 		boolean acknowledged = isChatSessionAcknowledged(connection);
@@ -96,9 +100,10 @@ public final class ServerSafetyState {
 	}
 
 	private static boolean isChatSessionAcknowledged(ClientPacketListener connection) {
+		var connectionAccessor = (ClientPacketListenerAccessor) connection;
 		PlayerInfo info = connection.getPlayerInfo(connection.getLocalGameProfile().id());
 		RemoteChatSession remote = info != null ? info.getChatSession() : null;
-		return remote != null && remote.sessionId().equals(connection.chatSession.sessionId());
+		return remote != null && remote.sessionId().equals(connectionAccessor.nochatreports$getChatSession().sessionId());
 	}
 
 	private static boolean isNoChatReportsServer() {

@@ -12,6 +12,9 @@
 	"server.MixinServerboundChatCommandSignedPacket"
   ],
   "client": [
+	"client.accessor.ClientPacketListenerAccessor",
+	"client.accessor.MutableComponentAccessor",
+	"client.accessor.OptionsScreenAccessor",
 	"client.MixinOptions",
 	"client.MixinChatListener",
     "client.MixinChatOptionsScreen",
@@ -30,8 +33,7 @@
 	"client.MixinMinecraft",
 	"client.MixinClientPacketListener",
 	"client.MixinClientPacketListenerTick",
-	"client.MixinRowHelper",
-	"client.AccessorClientPacketListener"
+	"client.MixinRowHelper"
   ],
   "server": [
 	"server.MixinDedicatedServer"

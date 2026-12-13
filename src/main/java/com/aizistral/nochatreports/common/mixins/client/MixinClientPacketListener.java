@@ -10,7 +10,6 @@ import com.aizistral.nochatreports.common.core.ServerSafetyState;
 
 import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.network.chat.SignableCommand;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket;
@@ -21,18 +20,14 @@ public abstract class MixinClientPacketListener {
 
 	@Inject(method = "send(Lnet/minecraft/network/protocol/Packet;)V", at = @At("HEAD"))
 	private void onSend(Packet<?> packet, CallbackInfo info) {
-		Object self = this;
-
-		if (!(self instanceof ClientPacketListener))
+		if (!((Object) this instanceof ClientPacketListener self))
 			return;
-
-		AccessorClientPacketListener accessor = (AccessorClientPacketListener) self;
 
 		if (!ServerSafetyState.allowChatSigning() && !ServerSafetyState.isDetermined()) {
 			if (packet instanceof ServerboundChatPacket || packet instanceof ServerboundChatCommandSignedPacket) {
 				ServerSafetyState.updateCurrent(ServerSafetyLevel.UNINTRUSIVE); // asume unintrusive until further notice
 			} else if (packet instanceof ServerboundChatCommandPacket command) {
-				if (!SignableCommand.of(accessor.getCommands().parse(command.command(), accessor.getClientSuggestionProvider())).arguments().isEmpty()) {
+				if (!self.commandSuggestions().parse(command.command(), self.getSuggestionsProvider()).signables().arguments().isEmpty()) {
 					ServerSafetyState.updateCurrent(ServerSafetyLevel.UNINTRUSIVE);
 				}
 			}
