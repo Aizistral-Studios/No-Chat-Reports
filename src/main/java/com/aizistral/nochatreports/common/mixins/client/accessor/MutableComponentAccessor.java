@@ -7,10 +7,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import net.minecraft.network.chat.ComponentContents;
 import net.minecraft.network.chat.MutableComponent;
 
-
 @Mixin(MutableComponent.class)
 public interface MutableComponentAccessor {
-    @Accessor("contents")
-    @Mutable
-    void nochatreports$setContents(ComponentContents contents);
+	@Accessor("contents")
+	@Mutable
+	public void nochatreports$setContents(ComponentContents contents);
 }

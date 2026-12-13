@@ -32,7 +32,6 @@ import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
 
 /**
  * This is responsible for adding safety status indicator to the bottom-right corner of chat screen.

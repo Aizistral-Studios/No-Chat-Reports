@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 @Mixin(OptionsScreen.class)
 public interface OptionsScreenAccessor {
 	@Accessor("TELEMETRY")
-	static Component getTelemetry() {
-        throw new AssertionError("Untransformed @Accessor");
-    }
+	public static Component getTelemetry() {
+		throw new AssertionError("Untransformed @Accessor");
+	}
 }

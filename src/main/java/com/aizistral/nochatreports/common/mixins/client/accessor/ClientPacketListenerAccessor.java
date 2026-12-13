@@ -13,8 +13,8 @@ import net.minecraft.world.entity.player.ProfileKeyPair;
 public interface ClientPacketListenerAccessor {
 	@Accessor("chatSession")
 	@Nullable
-	LocalChatSession nochatreports$getChatSession();
+	public LocalChatSession nochatreports$getChatSession();
 
 	@Invoker("setKeyPair")
-	void nochatreports$setKeyPair(final ProfileKeyPair keyPair);
+	public void nochatreports$setKeyPair(ProfileKeyPair keyPair);
 }
