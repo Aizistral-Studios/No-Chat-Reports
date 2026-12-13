@@ -19,7 +19,7 @@
 	"client.MixinChatListener",
     "client.MixinChatOptionsScreen",
 	"client.MixinMinecraftServicesUserApiService",
-	"client.MixinPlayerEntry",
+	"client.MixinPlayerOptionsScreen",
 	"client.MixinChatScreen",
 	"client.MixinConnectScreen",
 	"client.MixinJoinMultiplayerScreen",
