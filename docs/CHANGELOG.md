@@ -1,3 +1,7 @@
+#### **\[Build MC26.4-v2.22.0\]:**
+
+- Initial 26.4 port ([thanks to xbjfk, #574](https://github.com/Aizistral-Studios/No-Chat-Reports/pull/574)).
+
 #### **\[Build MC26.3-v2.21.3\]:**
 
 - Fixed crash upon opening chat or config screen with invalid `defaultSigningMode` value in config file;
